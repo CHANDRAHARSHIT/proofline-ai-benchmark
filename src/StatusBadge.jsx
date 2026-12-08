@@ -5,7 +5,9 @@ const STATUS_STYLES = {
 };
 
 export default function StatusBadge({ status = 'online' }) {
-  const current = STATUS_STYLES[status] ?? STATUS_STYLES.online;
+  const current = Object.hasOwn(STATUS_STYLES, status)
+    ? STATUS_STYLES[status]
+    : STATUS_STYLES.online;
 
   return (
     <span
